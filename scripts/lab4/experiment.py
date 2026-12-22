@@ -265,6 +265,57 @@ def predict_validation(
     return targets, probabilities
 
 
+def predict_feature_matrix(
+    X: np.ndarray,
+    mode: str,
+    config: Lab3Config,
+    lab4_config: Lab4Config,
+    device: torch.device,
+) -> np.ndarray:
+    """Получает вероятности MLP для произвольной матрицы признаков."""
+
+    checkpoint_path = PROJECT_ROOT / lab4_config.checkpoint_path
+
+    model = load_checkpoint_model(
+        path=checkpoint_path,
+        mode=mode,
+        config=config,
+        device=str(device),
+    )
+
+    array = np.asarray(X, dtype=np.float32)
+
+    if array.ndim != 2:
+        raise ValueError("Матрица признаков должна быть двумерной")
+
+    if array.shape[1] != model.network[0].in_features:
+        raise ValueError("Размерность признаков не соответствует модели")
+
+    if not np.isfinite(array).all():
+        raise ValueError("Матрица признаков содержит NaN или Inf")
+
+    model.eval()
+    probabilities = []
+
+    with torch.no_grad():
+        for start in range(0, len(array), config.training.batch_size):
+            batch = torch.as_tensor(
+                array[start : start + config.training.batch_size],
+                dtype=torch.float32,
+                device=device,
+            )
+
+            logits = model(batch)
+            batch_probabilities = torch.sigmoid(logits)
+
+            probabilities.append(batch_probabilities.cpu().numpy())
+
+    if not probabilities:
+        raise ValueError("Матрица признаков пуста")
+
+    return np.concatenate(probabilities).astype(np.float64)
+
+
 def create_negative_samples(
     config: Lab3Config,
     splits: SplitIndices,
@@ -766,12 +817,20 @@ def run_experiment() -> None:
             preprocessor=preprocessors[mode],
         )
 
-        # Для синтетических примеров используем вероятности
-        # соответствующих исходных validation-наблюдений.
-        probabilities_negative = np.tile(
-            probabilities_by_mode[mode][:20],
-            3,
+        # Получаем вероятности MLP непосредственно для синтетических примеров.
+        probabilities_negative = predict_feature_matrix(
+            X=X_negative,
+            mode=mode,
+            config=lab3_config,
+            lab4_config=config,
+            device=device,
         )
+
+        if len(probabilities_negative) != len(X_negative):
+            raise RuntimeError(
+                "Количество вероятностей не совпадает "
+                "с количеством синтетических примеров"
+            )
 
         metrics, own_result, negative_result = evaluate_validator(
             validator=validators[mode],
