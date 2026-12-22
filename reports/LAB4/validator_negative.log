@@ -1,0 +1,31 @@
+LAB4 NEGATIVE CONTROL LOG
+=========================
+
+Synthetic negative samples: 60
+Mean shift: 20
+Numeric outliers: 20
+Unknown categories: 20
+
+[FULL]
+Mean shift detected: 20/20 PASS
+Numeric outliers detected: 20/20 PASS
+Unknown categories detected: 20/20 PASS
+Foreign samples rejected: 60/60 PASS
+False rejection rate: 0.0420 (limit=0.0500) PASS
+Label flips detected: 19/20 RECORDED
+
+[STREAMING]
+Mean shift detected: 20/20 PASS
+Numeric outliers detected: 20/20 PASS
+Unknown categories detected: 20/20 PASS
+Foreign samples rejected: 60/60 PASS
+False rejection rate: 0.0280 (limit=0.0500) PASS
+Label flips detected: 19/20 RECORDED
+
+[FULL VS STREAMING STATISTICS]
+Statistics within tolerance: True PASS
+Maximum mean difference: 1.11022302463e-16
+Maximum covariance difference: 1.11022302463e-15
+
+Label audit is separate from inference-time rejection.
+Negative samples are synthetic controlled examples.

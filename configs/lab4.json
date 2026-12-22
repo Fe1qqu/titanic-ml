@@ -1,0 +1,52 @@
+﻿{
+    "lab_number": 4,
+    "variant": "07",
+    "dataset_path": "data/raw/train.csv",
+    "target_column": "Survived",
+    "checkpoint_path": "reports/LAB3/dl_model.pt",
+
+    "random_state": 42,
+    "test_size": 0.2,
+    "validation_size": 0.2,
+
+    "numeric_features": [
+        "Age",
+        "Fare",
+        "SibSp",
+        "Parch"
+    ],
+    "categorical_features": [
+        "Pclass",
+        "Sex",
+        "Embarked"
+    ],
+
+    "data": {
+        "chunk_size": 64,
+        "loading_modes": [
+            "full",
+            "streaming"
+        ]
+    },
+
+    "validator": {
+        "profile": "P1",
+        "distance_method": "mahalanobis",
+        "covariance_regularization": 0.000001,
+        "distance_quantile": 0.99,
+        "confidence_threshold": 0.55,
+        "label_confidence_threshold": 0.90,
+        "max_false_rejection_rate": 0.05
+    },
+
+    "mlflow": {
+        "experiment_name": "Titanic_Lab4",
+        "tracking_uri": "sqlite:///mlflow.db"
+    },
+
+    "runtime": {
+        "device": "auto"
+    },
+
+    "output_dir": "reports/LAB4"
+}
