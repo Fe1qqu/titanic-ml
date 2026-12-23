@@ -1,0 +1,17 @@
+mode,feature,feature_type,psi,ks_statistic,ks_pvalue
+similar,Age,numeric,0.005391106493,0.02075641972,0.9970816472
+similar,Fare,numeric,0.01597667631,0.03815937149,0.52212589
+similar,SibSp,numeric,0.004688885464,0.03142536476,0.7582356698
+similar,Parch,numeric,0.000144710037,0.003367003367,1
+similar,Pclass,categorical,0.006090750245,,
+similar,Sex,categorical,5.523454021e-06,,
+similar,Embarked,categorical,0.003880394949,,
+similar,Survived,target,0.006288652933,,
+random,Age,numeric,0.7617383149,0.3062421621,2.666221795e-30
+random,Fare,numeric,4.734486663,0.7620650954,9.077120456e-271
+random,SibSp,numeric,1.624783714,0.6891133558,1.530378999e-211
+random,Parch,numeric,2.336471722,0.6363636364,7.021048774e-176
+random,Pclass,categorical,0.001935657178,,
+random,Sex,categorical,0.000351249311,,
+random,Embarked,categorical,7.487412802e-05,,
+random,Survived,target,2.128071694e-05,,
