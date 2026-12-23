@@ -6,7 +6,7 @@
 - **Тема:** разработка управляемого генератора синтетических данных и исследование механизмов внесения контролируемого дрейфа.
 - **Дата выполнения:** 2026-12-23.
 - **Автор:** Дорофеев Александр Сергеевич.
-- **Коммит с основными результатами реализации:** будет указан после создания коммита.
+- **Коммит с основными результатами реализации:** ['8ee201f'](https://github.com/Fe1qqu/titanic-ml/commit/8ee201f5afcd5d5bbaea3895f4ef19ab408d5333).
 - **Файл данных:** `data/raw/train.csv`.
 - **Источник данных:** [dsindy/kaggle-titanic, data/train.csv](https://github.com/dsindy/kaggle-titanic/blob/master/data/train.csv).
 - **URL загрузки:** `https://raw.githubusercontent.com/dsindy/kaggle-titanic/master/data/train.csv`.
