@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\Python\titanic-ml\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\Python\titanic-ml
+plugins: anyio-4.16.0, platformdirs-4.14.8, cov-7.1.0
+collecting ... collected 22 items
+
+tests/lab5/test_config.py::test_valid_config_loads PASSED                [  4%]
+tests/lab5/test_config.py::test_invalid_generator_mode_rejected PASSED   [  9%]
+tests/lab5/test_config.py::test_invalid_class_ratio_rejected PASSED      [ 13%]
+tests/lab5/test_config.py::test_invalid_mean_shift_rejected PASSED       [ 18%]
+tests/lab5/test_config.py::test_duplicate_schema_columns_rejected PASSED [ 22%]
+tests/lab5/test_drift.py::test_class_ratio_changes_class_distribution PASSED [ 27%]
+tests/lab5/test_drift.py::test_mean_shift_changes_numeric_means PASSED   [ 31%]
+tests/lab5/test_drift.py::test_label_flip_changes_target PASSED          [ 36%]
+tests/lab5/test_drift.py::test_seasonality_changes_numeric_values PASSED [ 40%]
+tests/lab5/test_drift.py::test_seasonality_follows_periodic_signal PASSED [ 45%]
+tests/lab5/test_drift.py::test_class_ratio_rejects_single_class_reference PASSED [ 50%]
+tests/lab5/test_generator.py::test_similar_generation_shape PASSED       [ 54%]
+tests/lab5/test_generator.py::test_output_columns_match_schema PASSED    [ 59%]
+tests/lab5/test_generator.py::test_generation_is_reproducible[similar] PASSED [ 63%]
+tests/lab5/test_generator.py::test_generation_is_reproducible[random] PASSED [ 68%]
+tests/lab5/test_generator.py::test_numeric_ranges PASSED                 [ 72%]
+tests/lab5/test_generator.py::test_categorical_values PASSED             [ 77%]
+tests/lab5/test_generator.py::test_target_is_binary PASSED               [ 81%]
+tests/lab5/test_generator.py::test_missing_columns_rejected PASSED       [ 86%]
+tests/lab5/test_generator.py::test_empty_reference_rejected PASSED       [ 90%]
+tests/lab5/test_generator.py::test_different_seeds_produce_different_data PASSED [ 95%]
+tests/lab5/test_generator.py::test_generation_modes_produce_different_data PASSED [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.15.2-final-0 _______________
+
+Name                        Stmts   Miss  Cover   Missing
+---------------------------------------------------------
+scripts\lab5\generator.py      97      2    98%   151, 184
+---------------------------------------------------------
+TOTAL                          97      2    98%
+============================= 22 passed in 1.32s ==============================

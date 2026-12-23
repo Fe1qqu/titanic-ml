@@ -5,6 +5,8 @@ pydantic==2.14.1
 scikit-learn==1.9.1
 mlflow==3.18.0
 psutil==7.2.2
+pytest==9.2.0
+pytest-cov==7.1.0
 
 # PyTorch with CUDA 12.6
 --extra-index-url https://download.pytorch.org/whl/cu126

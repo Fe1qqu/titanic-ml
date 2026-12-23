@@ -1,0 +1,26 @@
+﻿{
+    "lab_number": 5,
+    "variant": "07",
+    "dataset_path": "data/raw/train.csv",
+    "generator": {
+        "mode": "similar",
+        "n_samples": 891,
+        "random_state": 42,
+        "drift": {
+            "mean_shift": 0.0,
+            "class_ratio": null,
+            "label_flip_rate": 0.0,
+            "seasonality_amplitude": 0.0,
+            "seasonality_period": 12
+        }
+    },
+    "output": {
+        "format": "csv",
+        "output_dir": "reports/LAB5",
+        "data_schema": {
+            "numeric_features": ["Age", "Fare", "SibSp", "Parch"],
+            "categorical_features": ["Pclass", "Sex", "Embarked"],
+            "target_column": "Survived"
+        }
+    }
+}
