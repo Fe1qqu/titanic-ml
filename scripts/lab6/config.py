@@ -63,9 +63,16 @@ class Lab6Config(StrictModel):
         if set(self.input_ranges) != set(self.features.numeric):
             raise ValueError("Диапазоны должны быть заданы для всех числовых признаков")
         if set(self.categorical_values) != set(self.features.categorical):
-            raise ValueError("Категории должны быть заданы для всех категориальных признаков")
-        if any(not values or len(values) != len(set(values)) for values in self.categorical_values.values()):
-            raise ValueError("Списки допустимых категорий не должны быть пустыми или содержать дубликаты")
+            raise ValueError(
+                "Категории должны быть заданы для всех категориальных признаков"
+            )
+        if any(
+            not values or len(values) != len(set(values))
+            for values in self.categorical_values.values()
+        ):
+            raise ValueError(
+                "Списки допустимых категорий не должны быть пустыми или содержать дубликаты"
+            )
         for name, (lower, upper) in self.input_ranges.items():
             if lower > upper:
                 raise ValueError(f"Некорректный диапазон {name}")

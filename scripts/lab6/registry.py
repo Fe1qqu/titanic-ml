@@ -73,10 +73,19 @@ class ModelRegistry:
             frame_path,
             usecols=lab3.numeric_features + lab3.categorical_features,
         )
-        processor = TabularPreprocessor(lab3.numeric_features, lab3.categorical_features)
+        processor = TabularPreprocessor(
+            lab3.numeric_features, lab3.categorical_features
+        )
         return processor.fit(frame.iloc[splits.train])
 
-    def _load_model(self, version_id: str, path: Path, sha256: str, model_key: str, metrics: dict[str, float]) -> LoadedVersion:
+    def _load_model(
+        self,
+        version_id: str,
+        path: Path,
+        sha256: str,
+        model_key: str,
+        metrics: dict[str, float],
+    ) -> LoadedVersion:
         if not path.is_file():
             raise FileNotFoundError(f"Файл модели не найден: {path}")
         actual_hash = sha256_file(path)
@@ -89,7 +98,9 @@ class ModelRegistry:
         model = TitanicMLP(info["input_dim"], self._lab3_model_config())
         model.load_state_dict(info["state_dict"])
         model.eval()
-        return LoadedVersion(version_id, path, sha256, model_key, model, self._preprocessor, metrics)
+        return LoadedVersion(
+            version_id, path, sha256, model_key, model, self._preprocessor, metrics
+        )
 
     def _lab3_model_config(self):
         from scripts.lab3.config import load_config as load_lab3_config
@@ -113,11 +124,15 @@ class ModelRegistry:
                 version_id = record["version"]
                 restored_status = record["status"]
                 self._records[version_id] = record
-                self._transition(version_id, "готовится", "Перезапуск: загрузка и проверка версии")
+                self._transition(
+                    version_id, "готовится", "Перезапуск: загрузка и проверка версии"
+                )
                 version_path = (PROJECT_ROOT / record["path"]).resolve()
                 allowed = (PROJECT_ROOT / "reports" / "LAB3").resolve()
                 if allowed not in version_path.parents:
-                    raise ValueError(f"Путь версии {version_id} находится вне reports/LAB3")
+                    raise ValueError(
+                        f"Путь версии {version_id} находится вне reports/LAB3"
+                    )
                 self._versions[version_id] = self._load_model(
                     version_id,
                     version_path,
@@ -127,17 +142,33 @@ class ModelRegistry:
                 )
                 to_restore.append((version_id, restored_status))
             for version_id, restored_status in to_restore:
-                self._transition(version_id, restored_status, "Загрузка версии завершена; прежний статус восстановлен")
+                self._transition(
+                    version_id,
+                    restored_status,
+                    "Загрузка версии завершена; прежний статус восстановлен",
+                )
             self._save()
             return
 
         path = PROJECT_ROOT / self.config.checkpoint_path
         digest = sha256_file(path)
         if digest != self.config.checkpoint_sha256:
-            raise ValueError("SHA-256 исходного checkpoint не совпадает с configs/lab6.json")
+            raise ValueError(
+                "SHA-256 исходного checkpoint не совпадает с configs/lab6.json"
+            )
         version_specs = (
-            ("v1", "full", "рабочая", {"accuracy": 0.8156424581005587, "roc_auc": 0.8594202898550724}),
-            ("v2", "streaming", "пробная", {"accuracy": 0.8100558659217877, "roc_auc": 0.8541501976284585}),
+            (
+                "v1",
+                "full",
+                "рабочая",
+                {"accuracy": 0.8156424581005587, "roc_auc": 0.8594202898550724},
+            ),
+            (
+                "v2",
+                "streaming",
+                "пробная",
+                {"accuracy": 0.8100558659217877, "roc_auc": 0.8541501976284585},
+            ),
         )
         for version_id, key, status, metrics in version_specs:
             self._records[version_id] = {
@@ -147,11 +178,21 @@ class ModelRegistry:
                 "model_key": key,
                 "metrics": metrics,
                 "status": "готовится",
-                "history": [{"status": "готовится", "at": utc_now(), "reason": "Проверка хеша и загрузка checkpoint"}],
+                "history": [
+                    {
+                        "status": "готовится",
+                        "at": utc_now(),
+                        "reason": "Проверка хеша и загрузка checkpoint",
+                    }
+                ],
             }
         for version_id, key, status, metrics in version_specs:
-            self._versions[version_id] = self._load_model(version_id, path, digest, key, metrics)
-            self._transition(version_id, status, "Модель загружена; назначен начальный статус")
+            self._versions[version_id] = self._load_model(
+                version_id, path, digest, key, metrics
+            )
+            self._transition(
+                version_id, status, "Модель загружена; назначен начальный статус"
+            )
         self._save()
 
     def _save(self) -> None:
@@ -162,7 +203,9 @@ class ModelRegistry:
             "versions": list(self._records.values()),
         }
         temporary = self.output_path.with_suffix(self.output_path.suffix + ".tmp")
-        temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
         os.replace(temporary, self.output_path)
 
     def acquire(self) -> LoadedVersion:
@@ -171,7 +214,10 @@ class ModelRegistry:
 
     def list_versions(self) -> dict[str, Any]:
         with self._lock:
-            return {"active_version": self._active_id, "versions": list(self._records.values())}
+            return {
+                "active_version": self._active_id,
+                "versions": list(self._records.values()),
+            }
 
     def _transition(self, version_id: str, status: str, reason: str) -> None:
         if status not in VALID_STATUSES:
@@ -188,7 +234,9 @@ class ModelRegistry:
                 return {"active_version": self._active_id, "traffic_share": 1.0}
             self._previous_id = self._active_id
             self._transition(self._active_id, "снята", f"Продвижение {version_id}")
-            self._transition(version_id, "рабочая", "Продвижение пробной версии на долю 100%")
+            self._transition(
+                version_id, "рабочая", "Продвижение пробной версии на долю 100%"
+            )
             self._active_id = version_id
             self._save()
             return {"active_version": self._active_id, "traffic_share": 1.0}
@@ -205,7 +253,14 @@ class ModelRegistry:
             self._save()
             return {"active_version": self._active_id, "traffic_share": 1.0}
 
-    def register(self, version_id: str, path_text: str, digest: str, model_key: str, metrics: dict[str, float]) -> dict[str, Any]:
+    def register(
+        self,
+        version_id: str,
+        path_text: str,
+        digest: str,
+        model_key: str,
+        metrics: dict[str, float],
+    ) -> dict[str, Any]:
         with self._lock:
             if version_id in self._versions:
                 raise ValueError(f"Версия {version_id} уже зарегистрирована")
@@ -220,7 +275,13 @@ class ModelRegistry:
                 "model_key": model_key,
                 "metrics": metrics,
                 "status": "готовится",
-                "history": [{"status": "готовится", "at": utc_now(), "reason": "Проверка хеша и загрузка модели"}],
+                "history": [
+                    {
+                        "status": "готовится",
+                        "at": utc_now(),
+                        "reason": "Проверка хеша и загрузка модели",
+                    }
+                ],
             }
             self._save()
             try:
@@ -230,7 +291,11 @@ class ModelRegistry:
                 self._save()
                 raise
             self._versions[version_id] = loaded
-            self._transition(version_id, "пробная", "Проверка контрольной суммы пройдена; модель готова к продвижению")
+            self._transition(
+                version_id,
+                "пробная",
+                "Проверка контрольной суммы пройдена; модель готова к продвижению",
+            )
             self._save()
             return self._records[version_id]
 
@@ -261,7 +326,11 @@ class RequestMetrics:
     def snapshot(self):
         with self._lock:
             latencies = sorted(self.latencies_ms)
-            p95 = latencies[min(len(latencies) - 1, int(len(latencies) * 0.95))] if latencies else 0.0
+            p95 = (
+                latencies[min(len(latencies) - 1, int(len(latencies) * 0.95))]
+                if latencies
+                else 0.0
+            )
             return {
                 "requests_total": self.total,
                 "requests_success": self.success,

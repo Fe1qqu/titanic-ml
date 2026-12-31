@@ -10,12 +10,21 @@ from fastapi.responses import JSONResponse
 
 from scripts.lab6.config import DEFAULT_CONFIG, PROJECT_ROOT, Lab6Config, load_config
 from scripts.lab6.registry import ModelRegistry, RequestMetrics
-from scripts.lab6.schemas import PredictRequest, PredictResponse, VersionAction, VersionRegistration
+from scripts.lab6.schemas import (
+    PredictRequest,
+    PredictResponse,
+    VersionAction,
+    VersionRegistration,
+)
 
 
-def create_app(config: Lab6Config | None = None, registry_path: Path | None = None) -> FastAPI:
+def create_app(
+    config: Lab6Config | None = None, registry_path: Path | None = None
+) -> FastAPI:
     settings = config or load_config()
-    registry_file = registry_path or (PROJECT_ROOT / "reports" / "LAB6" / "registry.json")
+    registry_file = registry_path or (
+        PROJECT_ROOT / "reports" / "LAB6" / "registry.json"
+    )
     registry = ModelRegistry(settings, registry_file)
     metrics = RequestMetrics()
 
@@ -25,14 +34,20 @@ def create_app(config: Lab6Config | None = None, registry_path: Path | None = No
         app.state.request_metrics = metrics
         yield
 
-    app = FastAPI(title="Titanic variant 07 model service", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(
+        title="Titanic variant 07 model service", version="1.0.0", lifespan=lifespan
+    )
     app.state.registry = registry
     app.state.request_metrics = metrics
 
     @app.get("/health")
     def health():
         active = registry.acquire()
-        return {"status": "ok", "active_version": active.version_id, "checkpoint_sha256": active.sha256}
+        return {
+            "status": "ok",
+            "active_version": active.version_id,
+            "checkpoint_sha256": active.sha256,
+        }
 
     @app.post("/predict", response_model=PredictResponse)
     async def predict(payload: PredictRequest):
@@ -47,7 +62,9 @@ def create_app(config: Lab6Config | None = None, registry_path: Path | None = No
             # project's Windows/PyTorch build, Linear raised a native access
             # violation when FastAPI dispatched it to an AnyIO worker thread.
             with torch.inference_mode():
-                logits = version.model(torch.from_numpy(np.asarray(features, dtype=np.float32)))
+                logits = version.model(
+                    torch.from_numpy(np.asarray(features, dtype=np.float32))
+                )
                 probability = float(torch.sigmoid(logits).item())
             succeeded = True
             return PredictResponse(
@@ -60,7 +77,11 @@ def create_app(config: Lab6Config | None = None, registry_path: Path | None = No
 
     @app.get("/metrics")
     def get_metrics():
-        return {"service": "titanic-inference", "active_version": registry.acquire().version_id, **metrics.snapshot()}
+        return {
+            "service": "titanic-inference",
+            "active_version": registry.acquire().version_id,
+            **metrics.snapshot(),
+        }
 
     @app.get("/models")
     def get_models():
@@ -69,7 +90,13 @@ def create_app(config: Lab6Config | None = None, registry_path: Path | None = No
     @app.post("/models", status_code=201)
     def register_model(payload: VersionRegistration):
         try:
-            return registry.register(payload.version_id, payload.path, payload.sha256, payload.model_key, payload.metrics)
+            return registry.register(
+                payload.version_id,
+                payload.path,
+                payload.sha256,
+                payload.model_key,
+                payload.metrics,
+            )
         except (ValueError, FileNotFoundError, KeyError) as error:
             raise HTTPException(status_code=409, detail=str(error)) from error
 
@@ -78,18 +105,24 @@ def create_app(config: Lab6Config | None = None, registry_path: Path | None = No
         try:
             return registry.promote(payload.version_id)
         except KeyError as error:
-            raise HTTPException(status_code=404, detail=f"Версия {payload.version_id} не найдена") from error
+            raise HTTPException(
+                status_code=404, detail=f"Версия {payload.version_id} не найдена"
+            ) from error
 
     @app.post("/rollback")
     def rollback(payload: VersionAction):
         try:
             return registry.rollback(payload.version_id)
         except KeyError as error:
-            raise HTTPException(status_code=404, detail=f"Версия {payload.version_id} не найдена") from error
+            raise HTTPException(
+                status_code=404, detail=f"Версия {payload.version_id} не найдена"
+            ) from error
 
     @app.exception_handler(Exception)
     async def unexpected_error_handler(request, error):
-        return JSONResponse(status_code=500, content={"detail": "Внутренняя ошибка сервиса"})
+        return JSONResponse(
+            status_code=500, content={"detail": "Внутренняя ошибка сервиса"}
+        )
 
     return app
 
@@ -101,4 +134,9 @@ if __name__ == "__main__":
     import uvicorn
 
     config = load_config(DEFAULT_CONFIG)
-    uvicorn.run("scripts.lab6.service:app", host=config.runtime.host, port=config.runtime.port, workers=1)
+    uvicorn.run(
+        "scripts.lab6.service:app",
+        host=config.runtime.host,
+        port=config.runtime.port,
+        workers=1,
+    )

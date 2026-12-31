@@ -2,7 +2,6 @@ import asyncio
 import json
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from pathlib import Path
 
 import httpx
 import matplotlib
@@ -35,7 +34,9 @@ async def collect_once() -> dict:
         "health": health.json(),
         "metrics": metrics.json(),
         "active_version": models.json()["active_version"],
-        "status": "ok" if health.status_code == metrics.status_code == models.status_code == 200 else "error",
+        "status": "ok"
+        if health.status_code == metrics.status_code == models.status_code == 200
+        else "error",
     }
     samples.append(point)
     if len(samples) > 500:
@@ -71,8 +72,14 @@ async def polling_loop():
     while True:
         try:
             await collect_once()
-        except Exception as error:  # Monitor records service outages instead of terminating.
-            point = {"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"), "status": "error", "detail": str(error)}
+        except (
+            Exception
+        ) as error:  # Monitor records service outages instead of terminating.
+            point = {
+                "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "status": "error",
+                "detail": str(error),
+            }
             samples.append(point)
             LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
             with LOG_PATH.open("a", encoding="utf-8") as stream:
@@ -115,4 +122,9 @@ def plot():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("scripts.lab6.monitor:app", host=CONFIG.runtime.host, port=CONFIG.runtime.port + 1, workers=1)
+    uvicorn.run(
+        "scripts.lab6.monitor:app",
+        host=CONFIG.runtime.host,
+        port=CONFIG.runtime.port + 1,
+        workers=1,
+    )
