@@ -1,0 +1,136 @@
+{
+  "timestamp_utc": "2026-12-31T11:51:17+00:00",
+  "variant": "07",
+  "contract_cases": [
+    {
+      "case": "valid",
+      "expected_status": 200,
+      "actual_status": 200,
+      "passed": true
+    },
+    {
+      "case": "missing_field",
+      "expected_status": 422,
+      "actual_status": 422,
+      "passed": true,
+      "explanation": [
+        {
+          "type": "missing",
+          "loc": [
+            "body",
+            "Age"
+          ],
+          "msg": "Field required",
+          "input": {
+            "Fare": 26.0,
+            "SibSp": 0,
+            "Parch": 0,
+            "Pclass": 2,
+            "Sex": "female",
+            "Embarked": "S"
+          }
+        }
+      ]
+    },
+    {
+      "case": "wrong_type",
+      "expected_status": 422,
+      "actual_status": 422,
+      "passed": true,
+      "explanation": [
+        {
+          "type": "int_type",
+          "loc": [
+            "body",
+            "Pclass"
+          ],
+          "msg": "Input should be a valid integer",
+          "input": "2"
+        }
+      ]
+    },
+    {
+      "case": "outside_range",
+      "expected_status": 422,
+      "actual_status": 422,
+      "passed": true,
+      "explanation": [
+        {
+          "type": "value_error",
+          "loc": [
+            "body",
+            "Age"
+          ],
+          "msg": "Value error, Age должно находиться в диапазоне [0, 100]",
+          "input": 101,
+          "ctx": {
+            "error": {}
+          }
+        }
+      ]
+    }
+  ],
+  "endpoint_load": {
+    "/health": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 246.3216859998647
+    },
+    "/predict": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 334.53686199965887
+    },
+    "/metrics": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 273.73990099993534
+    },
+    "/models": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 279.264364001574
+    },
+    "/promote": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 317.7206990076229
+    },
+    "/rollback": {
+      "requests": 100,
+      "errors": 0,
+      "mean_latency_ms": 316.84478799579665
+    }
+  },
+  "switch_drill": {
+    "requests": 1000,
+    "errors": 0,
+    "success_rate": 1.0,
+    "versions_seen": [
+      "v1",
+      "v2"
+    ],
+    "metrics_before": {
+      "service": "titanic-inference",
+      "active_version": "v1",
+      "requests_total": 101,
+      "requests_success": 101,
+      "requests_error": 0,
+      "requests_in_flight": 0,
+      "success_rate": 1.0,
+      "latency_p95_ms": 3.314599976874888
+    },
+    "metrics_after": {
+      "service": "titanic-inference",
+      "active_version": "v1",
+      "requests_total": 1101,
+      "requests_success": 1101,
+      "requests_error": 0,
+      "requests_in_flight": 0,
+      "success_rate": 1.0,
+      "latency_p95_ms": 3.356600063852966
+    }
+  },
+  "hash_mismatch_rejected": true,
+  "mlflow_run_id": "b32533c0dbc6494c80ff27eea800c211"
+}

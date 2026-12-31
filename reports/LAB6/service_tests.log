@@ -1,0 +1,17 @@
+CONTRACT valid: expected=200 actual=200 passed=True
+CONTRACT_DETAIL missing_field: body.Age: Field required
+CONTRACT missing_field: expected=422 actual=422 passed=True
+CONTRACT_DETAIL wrong_type: body.Pclass: Input should be a valid integer
+CONTRACT wrong_type: expected=422 actual=422 passed=True
+CONTRACT_DETAIL outside_range: body.Age: Value error, Age должно находиться в диапазоне [0, 100]
+CONTRACT outside_range: expected=422 actual=422 passed=True
+NEGATIVE hash_mismatch: expected=409 actual=409 passed=True
+LOAD /health: requests=100 errors=0 mean_latency_ms=246.322
+LOAD /predict: requests=100 errors=0 mean_latency_ms=334.537
+LOAD /metrics: requests=100 errors=0 mean_latency_ms=273.740
+LOAD /models: requests=100 errors=0 mean_latency_ms=279.264
+LOAD /promote: requests=100 errors=0 mean_latency_ms=317.721
+LOAD /rollback: requests=100 errors=0 mean_latency_ms=316.845
+REGISTRY statuses=готовится,пробная,рабочая,снята passed=True
+DRILL requests=1000 errors=0 success_rate=1.000000 versions=v1,v2
+RESULT PASS

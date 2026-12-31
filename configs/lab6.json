@@ -1,0 +1,18 @@
+{
+  "lab_number": 6,
+  "variant": "07",
+  "dataset_path": "data/raw/train.csv",
+  "dataset_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "checkpoint_path": "reports/LAB3/dl_model.pt",
+  "checkpoint_sha256": "76f6d20e36ced4e6ca7ffe11f609b1c8cac498a0b5434b5caa9c4f0b9f0bda94",
+  "model_architecture": {"architecture": "MLP", "hidden_dims": [32, 16], "dropout": 0.1},
+  "features": {
+    "numeric": ["Age", "Fare", "SibSp", "Parch"],
+    "categorical": ["Pclass", "Sex", "Embarked"],
+    "target": "Survived"
+  },
+  "input_ranges": {"Age": [0, 100], "Fare": [0, 600], "SibSp": [0, 8], "Parch": [0, 6]},
+  "categorical_values": {"Pclass": [1, 2, 3], "Sex": ["female", "male"], "Embarked": ["C", "Q", "S"]},
+  "runtime": {"host": "127.0.0.1", "port": 8000, "monitor_interval_seconds": 1.0, "load_requests_per_endpoint": 100},
+  "mlflow": {"experiment_name": "Titanic_Lab6_Service", "tracking_uri": "sqlite:///mlflow.db"}
+}
