@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2027-01-01T13:49:38+00:00",
+  "variant": "07",
+  "contract": {
+    "valid_batch_status": 200,
+    "empty_batch_status": 422,
+    "invalid_value_status": 422,
+    "invalid_explanation": [
+      {
+        "type": "value_error",
+        "loc": [
+          "body",
+          0,
+          "Age"
+        ],
+        "msg": "Value error, Age должно находиться в диапазоне [0, 100]",
+        "input": 101,
+        "ctx": {
+          "error": {}
+        }
+      }
+    ]
+  },
+  "benchmark": {
+    "1": {
+      "repeats": 5,
+      "mean_latency_ms": 11.589619997539558,
+      "p95_latency_ms": 12.693079997552559,
+      "mean_throughput_samples_per_second": 22169.285105563038
+    },
+    "4": {
+      "repeats": 5,
+      "mean_latency_ms": 37.10133999702521,
+      "p95_latency_ms": 40.12096000369638,
+      "mean_throughput_samples_per_second": 6925.504248941166
+    }
+  },
+  "drift": {
+    "clean": {
+      "false_alerts": 0,
+      "first_alert_window": null
+    },
+    "mean_shift": {
+      "detected": true,
+      "window_start": 64,
+      "window_end": 192,
+      "delay_samples": 64,
+      "deadline_samples": 128
+    },
+    "class_ratio": {
+      "detected": true,
+      "window_start": 64,
+      "window_end": 192,
+      "delay_samples": 64,
+      "deadline_samples": 128
+    }
+  },
+  "worker_failure_control": {
+    "executor_failure_injected": true,
+    "sequential_fallback_rows": 8,
+    "health_status": 200,
+    "passed": true
+  },
+  "mlflow_run_id": "22a3f65187e7428183c5526aa0dfe977"
+}

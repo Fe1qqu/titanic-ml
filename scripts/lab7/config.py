@@ -1,5 +1,3 @@
-"""Validated settings for the Lab 7 parallel inference and drift run."""
-
 import json
 import os
 from pathlib import Path

@@ -1,5 +1,3 @@
-"""Pickleable worker functions used by joblib's loky process backend."""
-
 import numpy as np
 import pandas as pd
 

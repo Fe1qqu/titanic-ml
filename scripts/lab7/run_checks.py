@@ -1,5 +1,3 @@
-"""Run the Lab 7 parallel benchmark and input/prediction drift drills."""
-
 import json
 import os
 import subprocess

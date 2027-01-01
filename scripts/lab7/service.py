@@ -1,5 +1,3 @@
-"""FastAPI wrapper that adds bounded parallel batch inference to Lab 6."""
-
 import logging
 import math
 import os
