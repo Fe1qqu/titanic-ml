@@ -673,11 +673,11 @@ def save_negative_log(
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def run_experiment() -> None:
+def run_experiment(config=None) -> None:
     """Запускает полный эксперимент ЛР 4."""
 
     # 1. Загрузка конфигурации и подготовка окружения.
-    config = load_config()
+    config = config or load_config()
     lab3_config = build_lab3_config(config)
     splits = load_split_indices(lab3_config)
     device = resolve_device(config.runtime.device)

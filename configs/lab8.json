@@ -1,0 +1,16 @@
+{
+  "variant": "07",
+  "real_data": "data/raw/train.csv",
+  "synthetic_data": "reports/LAB5/synthetic_similar.csv",
+  "generator_config": "configs/lab5.json",
+  "output_dir": "reports/LAB8",
+  "source": "real",
+  "random_state": 42,
+  "alert_thresholds": {
+    "drift_psi": 0.2,
+    "validator_accuracy": 0.8,
+    "service_error_rate": 0.01,
+    "cooldown_seconds": 3600
+  },
+  "tracking_uri": "sqlite:///mlflow.db"
+}
