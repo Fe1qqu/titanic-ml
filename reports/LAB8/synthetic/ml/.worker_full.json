@@ -1,0 +1,134 @@
+{
+    "mode": "full",
+    "best_params": {
+        "classifier__alpha": 0.01,
+        "classifier__penalty": "l2"
+    },
+    "tuning_results": [
+        {
+            "params": {
+                "classifier__alpha": 0.01,
+                "classifier__penalty": "l2"
+            },
+            "validation_f1": 0.7446808510638298
+        },
+        {
+            "params": {
+                "classifier__alpha": 0.001,
+                "classifier__penalty": "l1"
+            },
+            "validation_f1": 0.7346938775510204
+        },
+        {
+            "params": {
+                "classifier__alpha": 0.01,
+                "classifier__penalty": "l1"
+            },
+            "validation_f1": 0.7096774193548387
+        },
+        {
+            "params": {
+                "classifier__alpha": 0.001,
+                "classifier__penalty": "l2"
+            },
+            "validation_f1": 0.68
+        },
+        {
+            "params": {
+                "classifier__alpha": 0.0001,
+                "classifier__penalty": "l1"
+            },
+            "validation_f1": 0.6086956521739131
+        },
+        {
+            "params": {
+                "classifier__alpha": 0.0001,
+                "classifier__penalty": "l2"
+            },
+            "validation_f1": 0.6
+        }
+    ],
+    "metrics": {
+        "accuracy": {
+            "value": 0.8044692737430168,
+            "ci_lower": 0.7486033519553073,
+            "ci_upper": 0.8548882681564245
+        },
+        "precision": {
+            "value": 0.7454545454545455,
+            "ci_lower": 0.6507738095238096,
+            "ci_upper": 0.8431699346405228
+        },
+        "recall": {
+            "value": 0.6612903225806451,
+            "ci_lower": 0.532258064516129,
+            "ci_upper": 0.7741935483870968
+        },
+        "f1": {
+            "value": 0.7008547008547008,
+            "ci_lower": 0.6054613120997058,
+            "ci_upper": 0.7868852459016393
+        },
+        "roc_auc": {
+            "value": 0.8032120209539565,
+            "ci_lower": 0.7147677143644886,
+            "ci_upper": 0.8748414667769507
+        },
+        "recall_minority": {
+            "value": 0.6612903225806451,
+            "ci_lower": 0.532258064516129,
+            "ci_upper": 0.7741935483870968
+        },
+        "precision_at_k": {
+            "value": 0.9722222222222222,
+            "ci_lower": 0.8611111111111112,
+            "ci_upper": 1.0
+        }
+    },
+    "baseline_metrics": {
+        "accuracy": {
+            "value": 0.6536312849162011,
+            "ci_lower": 0.6536312849162011,
+            "ci_upper": 0.6536312849162011
+        },
+        "precision": {
+            "value": 0.0,
+            "ci_lower": 0.0,
+            "ci_upper": 0.0
+        },
+        "recall": {
+            "value": 0.0,
+            "ci_lower": 0.0,
+            "ci_upper": 0.0
+        },
+        "f1": {
+            "value": 0.0,
+            "ci_lower": 0.0,
+            "ci_upper": 0.0
+        },
+        "roc_auc": {
+            "value": 0.5,
+            "ci_lower": 0.5,
+            "ci_upper": 0.5
+        },
+        "recall_minority": {
+            "value": 0.0,
+            "ci_lower": 0.0,
+            "ci_upper": 0.0
+        },
+        "precision_at_k": {
+            "value": 0.3463687150837989,
+            "ci_lower": 0.3463687150837989,
+            "ci_upper": 0.3463687150837989
+        }
+    },
+    "training_result": {
+        "time": 0.0192319000052521,
+        "epochs": 10,
+        "memory_before": 252854272,
+        "memory_after": 252911616,
+        "peak_memory": 252932096,
+        "peak_memory_delta": 77824
+    },
+    "model_path": "D:\\Projects\\Python\\titanic-ml\\reports\\LAB8\\synthetic\\ml\\ml_model.joblib"
+}

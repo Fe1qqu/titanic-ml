@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "titanic-ml-labs"
+version = "0.8.0"
+description = "Reproducible Titanic ML laboratory project"
+requires-python = ">=3.12,<3.16"
+dependencies = [
+  "pandas==3.0.6", "matplotlib==3.11.2", "seaborn==0.13.2", "pydantic==2.14.1",
+  "scikit-learn==1.9.1", "mlflow==3.18.0", "psutil==7.2.2", "pytest==9.2.0",
+  "pytest-cov==7.1.0", "fastapi==0.135.1", "uvicorn[standard]==0.42.0",
+  "httpx==0.28.1", "joblib==1.6.0", "evidently==0.7.23", "torch==2.14.1"
+]
+[tool.setuptools.packages.find]
+include = ["scripts*"]
+[project.scripts]
+train_ml = "scripts.lab8.cli:train_ml"
+train_dl = "scripts.lab8.cli:train_dl"
+train_validator = "scripts.lab8.cli:train_validator"
+generate = "scripts.lab8.cli:generate"
+serve = "scripts.lab8.cli:serve"
+evaluate = "scripts.lab8.cli:evaluate"
+monitor = "scripts.lab8.cli:monitor"
+lab8 = "scripts.lab8.cli:main"

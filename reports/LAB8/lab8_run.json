@@ -1,0 +1,109 @@
+{
+  "invalid_config_rejected": true,
+  "seed": 42,
+  "real": {
+    "accuracy": 0.7757847533632287,
+    "roc_auc": 0.8420896282464776,
+    "rows": 891,
+    "mlflow_run_id": "ffc03a425c8c4b79b8b9efd13b957250"
+  },
+  "synthetic": {
+    "accuracy": 0.820627802690583,
+    "roc_auc": 0.7977673011919587,
+    "rows": 891,
+    "mlflow_run_id": "893bddb6afe74445a8c9e91477554611"
+  },
+  "trained_ml_full": {
+    "real": {
+      "accuracy": 0.7877094972067039,
+      "f1": 0.6666666666666666,
+      "roc_auc": 0.8316205533596838
+    },
+    "synthetic": {
+      "accuracy": 0.8044692737430168,
+      "f1": 0.7008547008547008,
+      "roc_auc": 0.8032120209539565
+    }
+  },
+  "trained_dl_accuracy": {
+    "real": {
+      "full": {
+        "accuracy": 0.8156424581005587
+      },
+      "streaming": {
+        "accuracy": 0.8100558659217877
+      }
+    },
+    "synthetic": {
+      "full": {
+        "accuracy": 0.8435754189944135
+      },
+      "streaming": {
+        "accuracy": 0.8435754189944135
+      }
+    }
+  },
+  "validator_metrics": {
+    "real": {
+      "full": {
+        "rejection_precision": 0.9090909090909092,
+        "rejection_recall": 1.0,
+        "false_rejection_rate": 0.0419580419580419,
+        "roc_auc": 0.9976689976689976
+      },
+      "streaming": {
+        "rejection_precision": 0.9375,
+        "rejection_recall": 1.0,
+        "false_rejection_rate": 0.0279720279720279,
+        "roc_auc": 0.9976689976689976
+      }
+    },
+    "synthetic": {
+      "full": {
+        "rejection_precision": 0.8955223880597015,
+        "rejection_recall": 1.0,
+        "false_rejection_rate": 0.0489510489510489,
+        "roc_auc": 0.998018648018648
+      },
+      "streaming": {
+        "rejection_precision": 0.8955223880597015,
+        "rejection_recall": 1.0,
+        "false_rejection_rate": 0.0489510489510489,
+        "roc_auc": 0.998018648018648
+      }
+    }
+  },
+  "clean_stream": {
+    "per_feature_psi": {
+      "Age": 0.0,
+      "Fare": 0.0,
+      "Pclass": 0.0,
+      "Sex": 0.0,
+      "Embarked": 0.0
+    },
+    "max_feature_psi": 0.0,
+    "alert_fired": false
+  },
+  "drift_control": {
+    "per_feature_psi": {
+      "Age": 2.6528260095448615,
+      "Fare": 10.441776079100704,
+      "Pclass": 0.012399389791020699,
+      "Sex": 0.042162649862633156,
+      "Embarked": 0.008627248434186245
+    },
+    "max_feature_psi": 10.441776079100704,
+    "alert_fired": true
+  },
+  "validator_quality_control": {
+    "value": 0.5,
+    "threshold": 0.8,
+    "alert_fired": true
+  },
+  "service_health_control": {
+    "error_rate": 0.02,
+    "threshold": 0.01,
+    "alert_fired": true
+  },
+  "duplicate_suppressed": true
+}

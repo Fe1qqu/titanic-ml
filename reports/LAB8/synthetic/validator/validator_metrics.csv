@@ -1,0 +1,3 @@
+mode,own_samples,foreign_samples,rejected_own,rejected_foreign,rejection_precision,rejection_recall,false_rejection_rate,roc_auc,mean_shift_detected,numeric_outliers_detected,unknown_categories_detected
+full,143,60,7,60,0.8955223880597015,1.0,0.04895104895104895,0.9980186480186481,20,20,20
+streaming,143,60,7,60,0.8955223880597015,1.0,0.04895104895104895,0.9980186480186481,20,20,20

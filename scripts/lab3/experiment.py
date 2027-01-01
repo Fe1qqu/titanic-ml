@@ -333,10 +333,10 @@ def verify_checkpoint(
     }
 
 
-def run_experiment() -> None:
+def run_experiment(config=None) -> None:
     """Запускает полный эксперимент ЛР3."""
 
-    config = load_config()
+    config = config or load_config()
 
     output_dir = PROJECT_ROOT / config.output_dir
     output_dir.mkdir(parents=True, exist_ok=True)
