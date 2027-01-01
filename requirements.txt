@@ -10,6 +10,8 @@ pytest-cov==7.1.0
 fastapi==0.135.1
 uvicorn[standard]==0.42.0
 httpx==0.28.1
+joblib==1.6.0
+evidently==0.7.23
 
 # PyTorch with CUDA 12.6
 --extra-index-url https://download.pytorch.org/whl/cu126
