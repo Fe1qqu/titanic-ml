@@ -1,0 +1,7 @@
+{
+  "source": "synthetic",
+  "accuracy": 0.820627802690583,
+  "roc_auc": 0.7977673011919587,
+  "rows": 891,
+  "mlflow_run_id": "893bddb6afe74445a8c9e91477554611"
+}

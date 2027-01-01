@@ -1,0 +1,54 @@
+{
+    "mode": "chunked",
+    "best_params": {
+        "classifier__alpha": 0.01,
+        "classifier__penalty": "l2"
+    },
+    "metrics": {
+        "accuracy": {
+            "value": 0.8044692737430168,
+            "ci_lower": 0.7430167597765364,
+            "ci_upper": 0.8548882681564245
+        },
+        "precision": {
+            "value": 0.7454545454545455,
+            "ci_lower": 0.6428234501347709,
+            "ci_upper": 0.8461538461538461
+        },
+        "recall": {
+            "value": 0.6612903225806451,
+            "ci_lower": 0.5483870967741935,
+            "ci_upper": 0.7741935483870968
+        },
+        "f1": {
+            "value": 0.7008547008547008,
+            "ci_lower": 0.6016829286740792,
+            "ci_upper": 0.7868852459016393
+        },
+        "roc_auc": {
+            "value": 0.8032120209539565,
+            "ci_lower": 0.7199458919216984,
+            "ci_upper": 0.8771815550041356
+        },
+        "recall_minority": {
+            "value": 0.6612903225806451,
+            "ci_lower": 0.5483870967741935,
+            "ci_upper": 0.7741935483870968
+        },
+        "precision_at_k": {
+            "value": 0.9722222222222222,
+            "ci_lower": 0.8888888888888888,
+            "ci_upper": 1.0
+        }
+    },
+    "training_result": {
+        "time": 1.2452427000098396,
+        "epochs": 10,
+        "train_rows": 569,
+        "memory_before": 255025152,
+        "memory_after": 255029248,
+        "peak_memory": 255049728,
+        "peak_memory_delta": 24576
+    },
+    "model_path": "D:\\Projects\\Python\\titanic-ml\\reports\\LAB8\\synthetic\\ml\\ml_model_chunked.joblib"
+}

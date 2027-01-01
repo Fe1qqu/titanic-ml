@@ -1,0 +1,3 @@
+{"timestamp": "2027-01-01T19:19:18+00:00", "metric": "max_feature_psi", "value": 10.441776079100704, "threshold": 0.2, "level": "warning", "action": "logged"}
+{"timestamp": "2027-01-01T19:19:18+00:00", "metric": "validator_accuracy", "value": 0.5, "threshold": 0.8, "level": "warning", "action": "logged"}
+{"timestamp": "2027-01-01T19:19:18+00:00", "metric": "service_error_rate", "value": 0.02, "threshold": 0.01, "level": "warning", "action": "logged"}

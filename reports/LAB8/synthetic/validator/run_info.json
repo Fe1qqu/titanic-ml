@@ -1,0 +1,79 @@
+{
+    "lab_number": 4,
+    "variant": "07",
+    "device": "cuda",
+    "experiment_name": "Titanic_Lab4",
+    "tracking_uri": "sqlite:///mlflow.db",
+    "checkpoint": "reports/LAB3/dl_model.pt",
+    "loading_modes": [
+        "full",
+        "streaming"
+    ],
+    "train_samples": 569,
+    "validation_samples": 143,
+    "test_samples": 179,
+    "feature_names": [
+        "Age",
+        "Fare",
+        "SibSp",
+        "Parch",
+        "Pclass_1",
+        "Pclass_2",
+        "Pclass_3",
+        "Sex_female",
+        "Sex_male",
+        "Embarked_C",
+        "Embarked_Q",
+        "Embarked_S"
+    ],
+    "validator_parameters_sha256": "44e4d481afb16254dcb3e39c193494332d415c833d595b345d4cd22ed694d40c",
+    "statistics_comparison": {
+        "mean_max_abs_diff": 1.1102230246251565e-16,
+        "covariance_max_abs_diff": 1.3322676295501878e-15,
+        "minimum_max_abs_diff": 0.0,
+        "maximum_max_abs_diff": 0.0,
+        "within_tolerance": true
+    },
+    "label_audits": {
+        "full": {
+            "detected": 17,
+            "total": 20
+        },
+        "streaming": {
+            "detected": 17,
+            "total": 20
+        }
+    },
+    "mlflow_run_ids": {
+        "full": "ef9ffcfa314b4000824bf9664d0eb7fd",
+        "streaming": "2facc77e0a1740c3bc79f85ca49a4635"
+    },
+    "results": {
+        "full": {
+            "own_samples": 143,
+            "foreign_samples": 60,
+            "rejected_own": 7,
+            "rejected_foreign": 60,
+            "rejection_precision": 0.8955223880597015,
+            "rejection_recall": 1.0,
+            "false_rejection_rate": 0.04895104895104895,
+            "roc_auc": 0.9980186480186481,
+            "mean_shift_detected": 20,
+            "numeric_outliers_detected": 20,
+            "unknown_categories_detected": 20
+        },
+        "streaming": {
+            "own_samples": 143,
+            "foreign_samples": 60,
+            "rejected_own": 7,
+            "rejected_foreign": 60,
+            "rejection_precision": 0.8955223880597015,
+            "rejection_recall": 1.0,
+            "false_rejection_rate": 0.04895104895104895,
+            "roc_auc": 0.9980186480186481,
+            "mean_shift_detected": 20,
+            "numeric_outliers_detected": 20,
+            "unknown_categories_detected": 20
+        }
+    }
+}

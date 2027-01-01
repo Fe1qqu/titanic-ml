@@ -1,0 +1,12 @@
+{
+    "experiment_name": "Titanic_Lab3",
+    "tracking_uri": "sqlite:///mlflow.db",
+    "full_run_id": "df5297430f3c4ad09fea4f24bd19602c",
+    "streaming_run_id": "dbcb6ecb15cb45aa97935e983aa4e93b",
+    "checkpoint": "dl_model.pt",
+    "checkpoint_sha256": "0ac1c1c165c7553ef78279183aac8afe384815f9b0127c843b40523c7f8eeb64",
+    "checkpoint_verification": {
+        "full_max_probability_difference": 0.0,
+        "streaming_max_probability_difference": 0.0
+    }
+}
