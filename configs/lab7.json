@@ -1,0 +1,36 @@
+{
+  "lab_number": 7,
+  "variant": "07",
+  "dataset_path": "data/raw/train.csv",
+  "dataset_sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+  "checkpoint_path": "reports/LAB3/dl_model.pt",
+  "checkpoint_sha256": "76f6d20e36ced4e6ca7ffe11f609b1c8cac498a0b5434b5caa9c4f0b9f0bda94",
+  "runtime": {
+    "host": "127.0.0.1",
+    "port": 8002,
+    "batch_limit": 256,
+    "max_workers": 4
+  },
+  "benchmark": {
+    "samples": 256,
+    "warmup_runs": 2,
+    "repeats": 5,
+    "workers": [1, 4]
+  },
+  "drift": {
+    "window_size": 128,
+    "step": 64,
+    "change_after_samples": 128,
+    "psi_threshold": 0.2,
+    "ks_threshold": 0.25,
+    "prediction_psi_threshold": 0.2,
+    "max_detection_windows": 2,
+    "numeric_features": ["Age", "Fare", "SibSp", "Parch"],
+    "categorical_features": ["Pclass", "Sex", "Embarked"],
+    "prediction_column": "prediction_probability"
+  },
+  "mlflow": {
+    "experiment_name": "Titanic_Lab7_Parallel_Drift",
+    "tracking_uri": "sqlite:///mlflow.db"
+  }
+}
